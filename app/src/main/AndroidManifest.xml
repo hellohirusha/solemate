@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Internet & Network -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+
+    <!-- Location -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Camera & Storage -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <!-- Telephony -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+
+    <!-- Notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Sensors -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.sensor.accelerometer"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.sensor.proximity"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.sensor.gyroscope"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.sensor.light"
+        android:required="false" />
+
+    <application
+        android:name=".SoleMateApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SoleMate"
+        tools:targetApi="31">
+
+        <!-- Google Maps API Key -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="@string/google_maps_key" />
+
+        <!-- Firebase Messaging -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/colorPrimary" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="@string/default_notification_channel_id" />
+
+        <!-- ===== AUTH ACTIVITIES ===== -->
+        <activity
+            android:name=".activity.SplashActivity"
+            android:exported="true"
+
+            android:theme="@style/Theme.SoleMate.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activity.OnboardingActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.LoginActivity"
+            android:exported="false"
+
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".activity.RegisterActivity"
+            android:exported="false"
+
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ===== BUYER ACTIVITIES ===== -->
+        <activity
+            android:name=".activity.MainActivity"
+            android:exported="false"
+
+            android:windowSoftInputMode="adjustPan" />
+
+        <activity
+            android:name=".activity.ProductDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.CartActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.CheckoutActivity"
+            android:exported="false"
+
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".activity.OrderTrackingActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.OrderHistoryActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.UserProfileActivity"
+            android:exported="false"
+
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".activity.WishlistActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.NotificationInboxActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.PaymentActivity"
+            android:exported="false" />
+
+
+        <activity
+            android:name=".activity.SearchActivity"
+            android:exported="false"
+
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".activity.AddressActivity"
+            android:exported="false"
+
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".activity.StorePageActivity"
+            android:exported="false" />
+
+        <!-- ===== SELLER ACTIVITIES ===== -->
+        <activity
+            android:name=".activity.SellerMainActivity"
+            android:exported="false"
+
+            android:windowSoftInputMode="adjustPan" />
+
+        <activity
+            android:name=".activity.AddProductActivity"
+            android:exported="false"
+
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".activity.EditProductActivity"
+            android:exported="false"
+
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".activity.StoreLocationPickerActivity"
+            android:exported="false" />
+
+        <!-- ===== ADMIN ACTIVITIES ===== -->
+        <activity
+            android:name=".activity.AdminMainActivity"
+            android:exported="false"
+
+            android:windowSoftInputMode="adjustPan" />
+
+        <!-- ===== SERVICES ===== -->
+        <service
+            android:name=".service.SoleMateFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- ===== RECEIVERS ===== -->
+        <receiver
+            android:name=".receiver.NetworkChangeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".receiver.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
