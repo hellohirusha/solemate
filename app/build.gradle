@@ -110,3 +110,8 @@ dependencies {
     implementation libs.payhere.android.sdk
     implementation libs.gson.v280
 }
+
+secrets {
+    propertiesFileName = "secrets.properties"
+    defaultPropertiesFileName = "local.defaults.properties"
+}

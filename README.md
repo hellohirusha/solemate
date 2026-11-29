@@ -141,10 +141,10 @@ To build a debug APK from a terminal, run `./gradlew assembleDebug` on macOS or 
 | Integration | Configuration |
 | --- | --- |
 | Firebase | Register `com.hirusha.solemate` in a Firebase project and place its `google-services.json` in `app/`. Enable email/password Authentication, Cloud Firestore, and Storage for the corresponding app features. FCM is used for incoming messages. The existing file points to its configured Firebase project; replace it when using your own. |
-| Google Maps | Enable the Maps SDK for Android in the Google Cloud project and supply an appropriately restricted Android API key in the `google_maps_key` string in `app/src/main/res/values/strings.xml`. The manifest references that string. |
+| Google Maps | Enable the Maps SDK for Android and add a restricted key as `MAPS_API_KEY` in the ignored root `secrets.properties` file. The `local.defaults.properties` file supplies a placeholder when the local key is absent. |
 | PayHere | `PaymentActivity` selects the sandbox endpoint and reads the merchant ID and secret from `Constants.java`. Payment requests require a suitable PayHere sandbox account and configuration. |
 
-Android Studio normally creates `local.properties` for the local SDK path. Although the Maps secrets Gradle plugin is applied, the current manifest uses the string resource above; it does not read a Maps key from `local.properties`. Firebase data, Storage access, account roles, and available marketplace records depend on the configured project's data and security rules.
+Android Studio normally creates `local.properties` for the local SDK path. Firebase data, Storage access, account roles, and available marketplace records depend on the configured project's data and security rules.
 
 ## Testing
 
