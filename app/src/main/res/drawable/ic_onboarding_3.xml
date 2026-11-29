@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Background rounded rectangle -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#FFF8E1" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    <!-- Centered circle placeholder -->
+    <item
+        android:gravity="center"
+        android:width="120dp"
+        android:height="120dp">
+        <shape android:shape="oval">
+            <solid android:color="#FFECB3" />
+        </shape>
+    </item>
+    <!-- Inner orders icon -->
+    <item
+        android:gravity="center"
+        android:width="60dp"
+        android:height="60dp"
+        android:drawable="@drawable/ic_nav_orders" />
+</layer-list>
