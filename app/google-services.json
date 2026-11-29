@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "931171113401",
+    "firebase_url": "https://solemate-2369b-default-rtdb.firebaseio.com",
+    "project_id": "solemate-2369b",
+    "storage_bucket": "solemate-2369b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:931171113401:android:611d92f1658862debc3e68",
+        "android_client_info": {
+          "package_name": "com.hirusha.solemate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAr3Obx0gIXTHerQuMybtMxwuv2aPktJnE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
