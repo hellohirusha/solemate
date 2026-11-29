@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#C0622A</color>
+    <color name="colorPrimaryDark">#8B4513</color>
+    <color name="colorPrimaryLight">#E8A87C</color>
+    <color name="colorSecondary">#2D4A3E</color>
+    <color name="colorSecondaryLight">#4A7C59</color>
+    <color name="colorAccent">#F5C842</color>
+    <color name="colorSuccess">#27AE60</color>
+    <color name="colorError">#E74C3C</color>
+    <color name="colorWarning">#F39C12</color>
+    <color name="colorInfo">#2980B9</color>
+    <color name="colorBackground">#FAFAF8</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorDivider">#EBEBEB</color>
+    <color name="colorCardBackground">#FFFFFF</color>
+    <color name="colorTextPrimary">#1A1A1A</color>
+    <color name="colorTextSecondary">#6B6B6B</color>
+    <color name="colorTextHint">#ADADAD</color>
+    <color name="colorTextOnPrimary">#FFFFFF</color>
+    <color name="chipSelected">#C0622A</color>
+    <color name="chipUnselected">#F0F0F0</color>
+    <color name="chipTextSelected">#FFFFFF</color>
+    <color name="chipTextUnselected">#1A1A1A</color>
+    <color name="badgeBackground">#E74C3C</color>
+    <color name="badgeText">#FFFFFF</color>
+    <color name="navSelected">#C0622A</color>
+    <color name="navUnselected">#ADADAD</color>
+    <color name="navBackground">#FFFFFF</color>
+</resources>
