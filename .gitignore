@@ -1,0 +1,25 @@
+# Gradle caches and build outputs
+.gradle/
+build/
+.cxx/
+.externalNativeBuild/
+
+# Android Studio and IntelliJ files
+.idea/
+*.iml
+captures/
+
+# Machine-specific configuration and signing credentials
+local.properties
+secrets.properties
+keystore.properties
+key.properties
+*.jks
+*.keystore
+
+# Generated Android packages and diagnostics
+*.apk
+*.aab
+*.ap_
+*.hprof
+*.log
