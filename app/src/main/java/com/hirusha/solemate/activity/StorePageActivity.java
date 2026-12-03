@@ -23,6 +23,7 @@ import com.hirusha.solemate.model.Seller;
 import com.hirusha.solemate.utils.Constants;
 import com.hirusha.solemate.utils.FormatUtils;
 import com.hirusha.solemate.utils.ImageUtils;
+import com.hirusha.solemate.utils.PhoneActionLauncher;
 import com.hirusha.solemate.utils.SessionManager;
 import com.hirusha.solemate.utils.ToastUtils;
 import com.hirusha.solemate.viewmodel.CartViewModel;
@@ -70,6 +71,12 @@ public class StorePageActivity extends BaseActivity
         if (mapFragment != null) mapFragment.getMapAsync(this);
 
         binding.btnBack.setOnClickListener(v -> finish());
+
+        binding.btnCallStore.setOnClickListener(v -> PhoneActionLauncher.openDialer(
+                this, currentSeller != null ? currentSeller.getPhoneNumber() : null));
+
+        binding.btnMessageStore.setOnClickListener(v -> PhoneActionLauncher.openSmsComposer(
+                this, currentSeller != null ? currentSeller.getPhoneNumber() : null, null));
 
         // Navigate to store
         binding.btnNavigate.setOnClickListener(v -> {
@@ -119,6 +126,10 @@ public class StorePageActivity extends BaseActivity
         binding.tvFollowers.setText(FormatUtils.formatCount(seller.getFollowerCount()));
         binding.tvProductCount.setText(String.valueOf(seller.getTotalProducts()));
         binding.tvDescription.setText(seller.getStoreDescription());
+        boolean hasPhoneNumber = seller.getPhoneNumber() != null
+                && !seller.getPhoneNumber().trim().isEmpty();
+        binding.btnCallStore.setVisibility(hasPhoneNumber ? View.VISIBLE : View.GONE);
+        binding.btnMessageStore.setVisibility(hasPhoneNumber ? View.VISIBLE : View.GONE);
         ImageUtils.loadImage(this, seller.getStoreBannerUrl(), binding.ivBanner);
         ImageUtils.loadCircleImage(this, seller.getStoreLogoUrl(), binding.ivLogo);
 

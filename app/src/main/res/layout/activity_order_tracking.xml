@@ -199,6 +199,16 @@
                     android:layout_height="match_parent" />
             </androidx.cardview.widget.CardView>
 
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchProximityDimming"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Dim screen when the proximity sensor is covered"
+                android:textColor="@color/colorTextSecondary"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
             <!-- Rider Info -->
             <TextView
                 android:id="@+id/tvRiderName"
