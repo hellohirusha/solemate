@@ -23,6 +23,7 @@ public class SellerMainActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         binding = ActivitySellerMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        requestNotificationPermissionIfNeeded();
 
         binding.bottomNavSeller.setOnItemSelectedListener(item -> {
             int id = item.getItemId();

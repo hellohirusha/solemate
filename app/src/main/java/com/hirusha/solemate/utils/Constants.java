@@ -46,9 +46,11 @@ public final class Constants {
     public static final String CHANNEL_ID_ORDERS = "orders_channel";
     public static final String CHANNEL_ID_PROMOTIONS = "promotions_channel";
     public static final String CHANNEL_ID_SELLER_ALERTS = "seller_alerts_channel";
+    public static final String CHANNEL_ID_CART_REMINDERS = "cart_reminders_channel";
     public static final String CHANNEL_NAME_ORDERS = "Order Updates";
     public static final String CHANNEL_NAME_PROMOTIONS = "Promotions";
     public static final String CHANNEL_NAME_SELLER = "Seller Alerts";
+    public static final String CHANNEL_NAME_CART_REMINDERS = "Cart Reminders";
 
     // Sensor thresholds
     public static final float SHAKE_THRESHOLD = 12.0f;

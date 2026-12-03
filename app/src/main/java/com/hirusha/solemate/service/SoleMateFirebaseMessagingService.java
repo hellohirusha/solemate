@@ -16,7 +16,8 @@ import com.google.firebase.messaging.RemoteMessage;
 import com.hirusha.solemate.R;
 import com.hirusha.solemate.activity.NotificationInboxActivity;
 import com.hirusha.solemate.utils.Constants;
-import com.hirusha.solemate.utils.SessionManager;
+import com.hirusha.solemate.utils.FcmTokenSyncer;
+import com.hirusha.solemate.utils.NotificationPreferences;
 
 import java.util.Map;
 
@@ -25,9 +26,8 @@ public class SoleMateFirebaseMessagingService extends FirebaseMessagingService {
     @Override
     public void onNewToken(String token) {
         super.onNewToken(token);
-        // Save token locally — upload to Firestore when user is logged in
-        SessionManager.getInstance(getApplicationContext()).saveFcmToken(token);
-        // TODO: if user is logged in, update their FCM token in Firestore
+        FcmTokenSyncer.saveAndSync(getApplicationContext(),
+                com.hirusha.solemate.utils.SessionManager.getInstance(this).getUid(), token);
     }
 
     @Override
@@ -73,6 +73,8 @@ public class SoleMateFirebaseMessagingService extends FirebaseMessagingService {
 
     private void showNotification(String title, String body, String channelId,
                                   String type, String refId) {
+        if (!NotificationPreferences.canPostNotifications(this)) return;
+
         Intent intent = new Intent(this, NotificationInboxActivity.class);
         intent.putExtra(Constants.KEY_NOTIFICATION_TYPE, type);
         if (refId != null && !refId.isEmpty()) {

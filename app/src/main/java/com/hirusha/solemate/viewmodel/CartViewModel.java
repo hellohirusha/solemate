@@ -40,12 +40,12 @@ public class CartViewModel extends AndroidViewModel {
     }
 
     public void updateQuantity(String userId, long itemId, int newQty) {
-        cartRepository.updateQuantity(itemId, newQty, resultLiveData);
+        cartRepository.updateQuantity(userId, itemId, newQty, resultLiveData);
         loadCart(userId);
     }
 
     public void removeItem(String userId, long itemId) {
-        cartRepository.removeItem(itemId, resultLiveData);
+        cartRepository.removeItem(userId, itemId, resultLiveData);
         loadCart(userId);
     }
 

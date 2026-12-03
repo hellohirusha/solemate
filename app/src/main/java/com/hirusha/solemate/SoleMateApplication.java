@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatDelegate;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.FirebaseFirestoreSettings;
 import com.hirusha.solemate.utils.Constants;
+import com.hirusha.solemate.utils.FcmTokenSyncer;
 import com.hirusha.solemate.utils.NetworkUtils;
 import com.hirusha.solemate.utils.SessionManager;
 
@@ -24,6 +25,7 @@ public class SoleMateApplication extends Application {
 
         // Restore dark mode preference before any activity renders
         SessionManager session = SessionManager.getInstance(this);
+        if (session.isLoggedIn()) FcmTokenSyncer.syncCurrentUser(this);
         AppCompatDelegate.setDefaultNightMode(
                 session.isDarkMode() ? AppCompatDelegate.MODE_NIGHT_YES
                                      : AppCompatDelegate.MODE_NIGHT_NO);
@@ -126,6 +128,11 @@ public class SoleMateApplication extends Application {
                     Constants.CHANNEL_ID_SELLER_ALERTS,
                     Constants.CHANNEL_NAME_SELLER,
                     NotificationManager.IMPORTANCE_HIGH));
+
+            manager.createNotificationChannel(new NotificationChannel(
+                    Constants.CHANNEL_ID_CART_REMINDERS,
+                    Constants.CHANNEL_NAME_CART_REMINDERS,
+                    NotificationManager.IMPORTANCE_DEFAULT));
         }
     }
 }
