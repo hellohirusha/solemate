@@ -35,6 +35,7 @@ public class Product {
     private List<String> availableColors;
     private List<String> imageUrls;
     private String thumbnailUrl;
+    private String videoUrl;
     private double rating;
     private int totalReviews;
     private String approvalStatus;
@@ -144,6 +145,10 @@ public class Product {
         return thumbnailUrl;
     }
 
+    public String getVideoUrl() {
+        return videoUrl;
+    }
+
     public double getRating() {
         return rating;
     }
@@ -236,6 +241,10 @@ public class Product {
 
     public void setThumbnailUrl(String thumbnailUrl) {
         this.thumbnailUrl = thumbnailUrl;
+    }
+
+    public void setVideoUrl(String videoUrl) {
+        this.videoUrl = videoUrl;
     }
 
     public void setRating(double rating) {

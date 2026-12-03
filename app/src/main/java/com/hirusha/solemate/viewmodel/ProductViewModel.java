@@ -6,6 +6,7 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.MutableLiveData;
+import android.net.Uri;
 
 import com.google.firebase.firestore.ListenerRegistration;
 import com.hirusha.solemate.model.Product;
@@ -25,6 +26,7 @@ public class ProductViewModel extends AndroidViewModel {
     public final MutableLiveData<Boolean> successLiveData = new MutableLiveData<>();
     public final MutableLiveData<Boolean> loadingLiveData = new MutableLiveData<>();
     public final MutableLiveData<String> imageUrlLiveData = new MutableLiveData<>();
+    public final MutableLiveData<String> videoUrlLiveData = new MutableLiveData<>();
 
     // Store listener registrations so we can detach them
     private ListenerRegistration activeProductsListener;
@@ -315,6 +317,23 @@ public class ProductViewModel extends AndroidViewModel {
                 url -> {
                     loadingLiveData.postValue(false);
                     imageUrlLiveData.postValue(url);
+                },
+                err -> {
+                    loadingLiveData.postValue(false);
+                    errorLiveData.postValue(err);
+                }
+        );
+    }
+
+    public void uploadProductVideo(String sellerId, String fileName, Uri videoUri) {
+        loadingLiveData.setValue(true);
+        productRepository.uploadProductVideo(
+                sellerId,
+                fileName,
+                videoUri,
+                url -> {
+                    loadingLiveData.postValue(false);
+                    videoUrlLiveData.postValue(url);
                 },
                 err -> {
                     loadingLiveData.postValue(false);
