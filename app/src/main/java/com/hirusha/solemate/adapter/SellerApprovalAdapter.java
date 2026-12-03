@@ -47,6 +47,13 @@ public class SellerApprovalAdapter extends RecyclerView.Adapter<SellerApprovalAd
         h.tvNic.setText(seller.getNicNumber() != null ? "NIC: " + seller.getNicNumber() : "");
         h.btnApprove.setOnClickListener(v -> listener.onApprove(seller));
         h.btnReject.setOnClickListener(v -> listener.onReject(seller));
+
+        boolean isApproved = seller.isApproved();
+        boolean isPending = seller.isPending();
+        h.tvOwnerName.setVisibility(isApproved ? View.GONE : View.VISIBLE);
+        h.tvEmail.setVisibility(isApproved ? View.GONE : View.VISIBLE);
+        h.layoutSellerNic.setVisibility(isApproved ? View.GONE : View.VISIBLE);
+        h.layoutSellerActions.setVisibility(isPending ? View.VISIBLE : View.GONE);
     }
 
     @Override
@@ -57,6 +64,7 @@ public class SellerApprovalAdapter extends RecyclerView.Adapter<SellerApprovalAd
     static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvStoreName, tvOwnerName, tvEmail, tvStatus, tvNic;
         Button btnApprove, btnReject;
+        View layoutSellerNic, layoutSellerActions;
 
         ViewHolder(View v) {
             super(v);
@@ -67,6 +75,8 @@ public class SellerApprovalAdapter extends RecyclerView.Adapter<SellerApprovalAd
             tvNic = v.findViewById(R.id.tvNic);
             btnApprove = v.findViewById(R.id.btnApprove);
             btnReject = v.findViewById(R.id.btnReject);
+            layoutSellerNic = v.findViewById(R.id.layoutSellerNic);
+            layoutSellerActions = v.findViewById(R.id.layoutSellerActions);
         }
     }
 }
