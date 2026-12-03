@@ -166,27 +166,45 @@
                 android:textColor="@color/colorTextSecondary"
                 android:textSize="13sp" />
 
-            <Button
-                android:id="@+id/btnCallStore"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            <LinearLayout
+                android:id="@+id/layoutContactActions"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Call Store"
-                android:textColor="@color/colorPrimary"
-                android:visibility="gone"
-                app:strokeColor="@color/colorPrimary" />
+                android:orientation="horizontal"
+                android:visibility="gone">
 
-            <Button
-                android:id="@+id/btnMessageStore"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginTop="8dp"
-                android:text="Message Store"
-                android:textColor="@color/colorPrimary"
-                android:visibility="gone"
-                app:strokeColor="@color/colorPrimary" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCallStore"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/call_store"
+                    android:text="@string/call_store"
+                    android:textColor="@color/colorPrimary"
+                    app:icon="@drawable/ic_call"
+                    app:iconGravity="textStart"
+                    app:iconPadding="8dp"
+                    app:iconTint="@color/colorPrimary"
+                    app:strokeColor="@color/colorPrimary" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMessageStore"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/message_store"
+                    android:text="@string/message_store"
+                    android:textColor="@color/colorPrimary"
+                    app:icon="@drawable/ic_message"
+                    app:iconGravity="textStart"
+                    app:iconPadding="8dp"
+                    app:iconTint="@color/colorPrimary"
+                    app:strokeColor="@color/colorPrimary" />
+            </LinearLayout>
 
             <!-- Store Map -->
             <LinearLayout

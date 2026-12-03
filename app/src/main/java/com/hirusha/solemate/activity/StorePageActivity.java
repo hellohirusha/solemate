@@ -128,8 +128,7 @@ public class StorePageActivity extends BaseActivity
         binding.tvDescription.setText(seller.getStoreDescription());
         boolean hasPhoneNumber = seller.getPhoneNumber() != null
                 && !seller.getPhoneNumber().trim().isEmpty();
-        binding.btnCallStore.setVisibility(hasPhoneNumber ? View.VISIBLE : View.GONE);
-        binding.btnMessageStore.setVisibility(hasPhoneNumber ? View.VISIBLE : View.GONE);
+        binding.layoutContactActions.setVisibility(hasPhoneNumber ? View.VISIBLE : View.GONE);
         ImageUtils.loadImage(this, seller.getStoreBannerUrl(), binding.ivBanner);
         ImageUtils.loadCircleImage(this, seller.getStoreLogoUrl(), binding.ivLogo);
 

@@ -80,6 +80,8 @@
     <string name="phone_number_unavailable">Phone number is not available</string>
     <string name="no_phone_app_available">No phone app is available</string>
     <string name="no_messaging_app_available">No messaging app is available</string>
+    <string name="call_store">Call</string>
+    <string name="message_store">Message</string>
     <plurals name="cart_reminder_body">
         <item quantity="one">You still have %d item in your cart. Continue shopping when you are ready.</item>
         <item quantity="other">You still have %d items in your cart. Continue shopping when you are ready.</item>
