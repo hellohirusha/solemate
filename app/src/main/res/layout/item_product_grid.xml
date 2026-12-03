@@ -82,7 +82,7 @@
                     android:background="@drawable/bg_button_primary"
                     android:padding="5dp"
                     android:src="@android:drawable/ic_input_add"
-                    android:tint="@color/colorTextOnPrimary" />
+                    app:tint="@color/colorTextOnPrimary" />
             </LinearLayout>
 
             <TextView

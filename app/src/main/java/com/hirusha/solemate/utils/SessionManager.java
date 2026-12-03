@@ -16,6 +16,7 @@ public class SessionManager {
     private static final String KEY_IS_LOGGED_IN = "is_logged_in";
     private static final String KEY_FCM_TOKEN = "fcm_token";
     private static final String KEY_DARK_MODE = "dark_mode";
+    private static final String KEY_CART_REMINDERS_ENABLED = "cart_reminders_enabled";
     // Stored for re-authentication when Firebase SDK loses the session
     private static final String KEY_AUTH_TOKEN = "auth_token";
 
@@ -92,6 +93,10 @@ public class SessionManager {
         editor.putBoolean(KEY_DARK_MODE, enabled).apply();
     }
 
+    public void setCartRemindersEnabled(boolean enabled) {
+        editor.putBoolean(KEY_CART_REMINDERS_ENABLED, enabled).apply();
+    }
+
     // ── Session Read ─────────────────────────────────────────────────────────
 
     public boolean isLoggedIn() {
@@ -128,6 +133,10 @@ public class SessionManager {
 
     public boolean isDarkMode() {
         return prefs.getBoolean(KEY_DARK_MODE, false);
+    }
+
+    public boolean areCartRemindersEnabled() {
+        return prefs.getBoolean(KEY_CART_REMINDERS_ENABLED, false);
     }
 
     public boolean isBuyer() {

@@ -72,4 +72,16 @@
     <string name="sensor_accelerometer">Shake detection active</string>
     <string name="sensor_light">Ambient light sensor active</string>
     <string name="sensor_gyroscope">Tilt navigation active</string>
+    <string name="cart_reminder_title">Your SoleMate cart is waiting</string>
+    <string name="notification_permission_title">Stay up to date</string>
+    <string name="notification_permission_message">Allow SoleMate to show order updates and announcements on your phone.</string>
+    <string name="not_now">Not now</string>
+    <string name="enable">Enable</string>
+    <string name="phone_number_unavailable">Phone number is not available</string>
+    <string name="no_phone_app_available">No phone app is available</string>
+    <string name="no_messaging_app_available">No messaging app is available</string>
+    <plurals name="cart_reminder_body">
+        <item quantity="one">You still have %d item in your cart. Continue shopping when you are ready.</item>
+        <item quantity="other">You still have %d items in your cart. Continue shopping when you are ready.</item>
+    </plurals>
 </resources>

@@ -1,18 +1,27 @@
 package com.hirusha.solemate.activity;
 
 import android.os.Bundle;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.hirusha.solemate.R;
+import com.hirusha.solemate.utils.NotificationPreferences;
 
 public class BaseActivity extends AppCompatActivity {
+
+    private static final int NOTIFICATION_PERMISSION_REQUEST = 7401;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +40,26 @@ public class BaseActivity extends AppCompatActivity {
         // Navigation bar
         getWindow().setNavigationBarColor(
                 getResources().getColor(R.color.colorSurface, getTheme()));
+    }
+
+    protected void requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+                || ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                == PackageManager.PERMISSION_GRANTED
+                || NotificationPreferences.hasShownPermissionPrompt(this)) {
+            return;
+        }
+
+        NotificationPreferences.markPermissionPromptShown(this);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.notification_permission_title)
+                .setMessage(R.string.notification_permission_message)
+                .setNegativeButton(R.string.not_now, (dialog, which) -> dialog.dismiss())
+                .setPositiveButton(R.string.enable, (dialog, which) ->
+                        ActivityCompat.requestPermissions(this,
+                                new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                                NOTIFICATION_PERMISSION_REQUEST))
+                .show();
     }
 
     /**

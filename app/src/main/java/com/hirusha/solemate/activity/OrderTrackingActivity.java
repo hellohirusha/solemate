@@ -24,6 +24,7 @@ import com.hirusha.solemate.R;
 import com.hirusha.solemate.model.Address;
 import com.hirusha.solemate.model.Order;
 import com.hirusha.solemate.utils.Constants;
+import com.hirusha.solemate.utils.PhoneActionLauncher;
 import com.hirusha.solemate.utils.FormatUtils;
 import com.hirusha.solemate.utils.ProximitySensorManager;
 import com.hirusha.solemate.utils.ToastUtils;
@@ -52,6 +53,8 @@ public class OrderTrackingActivity extends BaseActivity implements OnMapReadyCal
         orderViewModel = new ViewModelProvider(this).get(OrderViewModel.class);
         sellerViewModel = new ViewModelProvider(this).get(SellerViewModel.class);
         proximitySensorManager = new ProximitySensorManager(this);
+        binding.switchProximityDimming.setVisibility(
+                proximitySensorManager.isAvailable() ? View.VISIBLE : View.GONE);
 
         orderId = getIntent().getStringExtra(Constants.KEY_ORDER_ID);
         if (orderId != null) {
@@ -111,8 +114,10 @@ public class OrderTrackingActivity extends BaseActivity implements OnMapReadyCal
         // Rider info
         boolean hasRider = order.getRiderName() != null && !order.getRiderName().isEmpty();
         binding.tvRiderName.setVisibility(hasRider ? View.VISIBLE : View.GONE);
-        binding.btnCallRider.setVisibility(hasRider ? View.VISIBLE : View.GONE);
-        binding.btnMessage.setVisibility(hasRider ? View.VISIBLE : View.GONE);
+        boolean hasRiderPhone = order.getRiderPhone() != null
+                && !order.getRiderPhone().trim().isEmpty();
+        binding.btnCallRider.setVisibility(hasRider && hasRiderPhone ? View.VISIBLE : View.GONE);
+        binding.btnMessage.setVisibility(hasRider && hasRiderPhone ? View.VISIBLE : View.GONE);
         if (hasRider) {
             binding.tvRiderName.setText("Rider: " + order.getRiderName());
         }
@@ -249,20 +254,20 @@ public class OrderTrackingActivity extends BaseActivity implements OnMapReadyCal
     private void setupListeners() {
         binding.btnBack.setOnClickListener(v -> finish());
 
+        binding.switchProximityDimming.setOnCheckedChangeListener((button, enabled) -> {
+            if (enabled) proximitySensorManager.start();
+            else proximitySensorManager.stop();
+        });
+
         binding.btnCallRider.setOnClickListener(v -> {
-            if (currentOrder == null || currentOrder.getRiderPhone() == null) return;
-            proximitySensorManager.start();
-            Intent callIntent = new Intent(Intent.ACTION_DIAL,
-                    Uri.parse("tel:" + currentOrder.getRiderPhone()));
-            startActivity(callIntent);
+            PhoneActionLauncher.openDialer(this,
+                    currentOrder != null ? currentOrder.getRiderPhone() : null);
         });
 
         binding.btnMessage.setOnClickListener(v -> {
-            if (currentOrder == null || currentOrder.getRiderPhone() == null) return;
-            Intent smsIntent = new Intent(Intent.ACTION_SENDTO,
-                    Uri.parse("smsto:" + currentOrder.getRiderPhone()));
-            smsIntent.putExtra("sms_body", getString(R.string.sms_rider_message));
-            startActivity(smsIntent);
+            PhoneActionLauncher.openSmsComposer(this,
+                    currentOrder != null ? currentOrder.getRiderPhone() : null,
+                    getString(R.string.sms_rider_message));
         });
 
         // Navigate to store in Google Maps
@@ -296,8 +301,14 @@ public class OrderTrackingActivity extends BaseActivity implements OnMapReadyCal
     }
 
     @Override
-    protected void onStop() {
-        super.onStop();
+    protected void onResume() {
+        super.onResume();
+        if (binding.switchProximityDimming.isChecked()) proximitySensorManager.start();
+    }
+
+    @Override
+    protected void onPause() {
         proximitySensorManager.stop();
+        super.onPause();
     }
 }

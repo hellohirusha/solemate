@@ -1,8 +1,11 @@
 package com.hirusha.solemate.activity;
 
 import android.content.Intent;
+import android.media.MediaPlayer;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.MediaController;
 
 import com.hirusha.solemate.databinding.ActivityProductDetailBinding;
 
@@ -35,6 +38,7 @@ public class ProductDetailActivity extends BaseActivity {
     private String selectedSize = "";
     private String selectedColor = "";
     private boolean isInWishlist = false;
+    private String boundVideoUrl = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -139,8 +143,27 @@ public class ProductDetailActivity extends BaseActivity {
         binding.tvRating.setText(FormatUtils.formatRating(product.getRating()));
         binding.tvReviewCount.setText(getString(R.string.review_count, product.getTotalReviews()));
         binding.tvDescription.setText(product.getDescription());
-        binding.tvStoreName.setText(product.getStoreName());
         binding.ratingBar.setRating(product.getRating() > 0 ? (float) product.getRating() : 0f);
+
+        String videoUrl = product.getVideoUrl();
+        if (videoUrl != null && !videoUrl.trim().isEmpty()) {
+            binding.layoutProductVideo.setVisibility(View.VISIBLE);
+            if (!videoUrl.equals(boundVideoUrl)) {
+                boundVideoUrl = videoUrl;
+                MediaController controller = new MediaController(this);
+                controller.setAnchorView(binding.productVideoView);
+                binding.productVideoView.setMediaController(controller);
+                binding.productVideoView.setOnErrorListener((MediaPlayer player, int what, int extra) -> {
+                    ToastUtils.show(this, "Unable to play this product video");
+                    return true;
+                });
+                binding.productVideoView.setVideoURI(Uri.parse(videoUrl));
+            }
+        } else {
+            boundVideoUrl = "";
+            binding.layoutProductVideo.setVisibility(View.GONE);
+            binding.productVideoView.stopPlayback();
+        }
 
         binding.tvStockStatus.setText(product.isInStock()
                 ? getString(R.string.in_stock) : getString(R.string.out_of_stock));
@@ -227,5 +250,12 @@ public class ProductDetailActivity extends BaseActivity {
     protected void onPause() {
         super.onPause();
         gyroscopeSensorManager.stop();
+        if (binding.productVideoView.isPlaying()) binding.productVideoView.pause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        binding.productVideoView.stopPlayback();
+        super.onDestroy();
     }
 }

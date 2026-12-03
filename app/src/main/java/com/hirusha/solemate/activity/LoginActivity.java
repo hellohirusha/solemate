@@ -12,6 +12,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.hirusha.solemate.R;
 import com.hirusha.solemate.model.User;
 import com.hirusha.solemate.utils.SessionManager;
+import com.hirusha.solemate.utils.FcmTokenSyncer;
 import com.hirusha.solemate.utils.ValidationUtils;
 import com.hirusha.solemate.viewmodel.AuthViewModel;
 
@@ -103,6 +104,7 @@ public class LoginActivity extends BaseActivity {
         session.saveSession(user.getUid(), user.getEmail(),
                 user.getFullName(), user.getRole(), user.getPhoneNumber(),
                 user.getProfileImageUrl());
+        FcmTokenSyncer.syncCurrentUser(this);
 
         // CRITICAL: Store auth token so the app can re-authenticate on cold restart
         // when Firebase SDK loses its auth state (common on some devices/networks)

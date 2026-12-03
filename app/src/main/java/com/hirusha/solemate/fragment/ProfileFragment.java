@@ -1,19 +1,27 @@
 package com.hirusha.solemate.fragment;
 
 import android.content.Intent;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.*;
 import android.widget.*;
 
 import androidx.annotation.*;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.hirusha.solemate.R;
 import com.hirusha.solemate.activity.*;
 import com.hirusha.solemate.utils.ImageUtils;
+import com.hirusha.solemate.utils.CartReminderScheduler;
 import com.hirusha.solemate.utils.SessionManager;
+import com.hirusha.solemate.utils.ToastUtils;
 import com.hirusha.solemate.viewmodel.AuthViewModel;
 
 import de.hdodenhof.circleimageview.CircleImageView;
@@ -26,6 +34,18 @@ public class ProfileFragment extends Fragment {
     public static final String TAG = "ProfileFragment";
     private AuthViewModel authViewModel;
     private SessionManager session;
+    private final ActivityResultLauncher<String> notificationPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (session == null || binding == null) return;
+                session.setCartRemindersEnabled(granted);
+                binding.switchNotifications.setChecked(granted);
+                if (granted) {
+                    CartReminderScheduler.schedule(requireContext(), session.getUid());
+                } else {
+                    CartReminderScheduler.cancel(requireContext(), session.getUid());
+                    ToastUtils.show(requireContext(), "Notifications are disabled for SoleMate");
+                }
+            });
 
     @Nullable
     @Override
@@ -61,6 +81,23 @@ public class ProfileFragment extends Fragment {
         binding.rowNotifications.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), NotificationInboxActivity.class)));
 
+        binding.switchNotifications.setChecked(session.areCartRemindersEnabled());
+        binding.switchNotifications.setOnCheckedChangeListener((button, enabled) -> {
+            if (!enabled) {
+                session.setCartRemindersEnabled(false);
+                CartReminderScheduler.cancel(requireContext(), session.getUid());
+                return;
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                    && ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+                return;
+            }
+            session.setCartRemindersEnabled(true);
+            CartReminderScheduler.schedule(requireContext(), session.getUid());
+        });
+
         // Dark mode toggle
         binding.switchDarkMode.setChecked(session.isDarkMode());
         binding.switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
@@ -72,6 +109,7 @@ public class ProfileFragment extends Fragment {
 
         // Logout button
         binding.btnLogout.setOnClickListener(v -> {
+            CartReminderScheduler.cancel(requireContext(), session.getUid());
             authViewModel.signOut();
             session.clearSession();
             Intent intent = new Intent(requireContext(), LoginActivity.class);

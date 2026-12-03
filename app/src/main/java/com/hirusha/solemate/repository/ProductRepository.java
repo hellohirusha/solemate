@@ -1,6 +1,7 @@
 package com.hirusha.solemate.repository;
 
 import android.util.Log;
+import android.net.Uri;
 
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
@@ -376,6 +377,20 @@ public class ProductRepository {
         StorageReference ref = storage.getReference()
                 .child(Constants.STORAGE_PRODUCTS + sellerId + "/" + fileName);
         ref.putBytes(data)
+                .continueWithTask(task -> {
+                    if (!task.isSuccessful() && task.getException() != null)
+                        throw task.getException();
+                    return ref.getDownloadUrl();
+                })
+                .addOnSuccessListener(uri -> callback.onSuccess(uri.toString()))
+                .addOnFailureListener(e -> error.onError(e.getMessage()));
+    }
+
+    public void uploadProductVideo(String sellerId, String fileName, Uri videoUri,
+                                   OnSuccess<String> callback, OnError error) {
+        StorageReference ref = storage.getReference()
+                .child(Constants.STORAGE_PRODUCTS + sellerId + "/" + fileName);
+        ref.putFile(videoUri)
                 .continueWithTask(task -> {
                     if (!task.isSuccessful() && task.getException() != null)
                         throw task.getException();

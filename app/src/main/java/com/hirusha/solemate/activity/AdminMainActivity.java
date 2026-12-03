@@ -24,6 +24,7 @@ public class AdminMainActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityAdminMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        requestNotificationPermissionIfNeeded();
 
         binding.bottomNavAdmin.setOnItemSelectedListener(item -> {
             int id = item.getItemId();

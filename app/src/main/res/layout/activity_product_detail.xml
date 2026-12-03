@@ -68,6 +68,39 @@
                     android:layout_marginBottom="8dp" />
             </FrameLayout>
 
+            <androidx.cardview.widget.CardView
+                android:id="@+id/layoutProductVideo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="Product video"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <VideoView
+                        android:id="@+id/productVideoView"
+                        android:layout_width="match_parent"
+                        android:layout_height="220dp"
+                        android:background="@android:color/black" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
             <!-- Product info card -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
@@ -148,48 +181,31 @@
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tvStockStatus"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:textSize="13sp" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-            <!-- Store row -->
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
-                android:layout_marginBottom="8dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="1dp">
+                        <TextView
+                            android:id="@+id/tvStockStatus"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textSize="13sp" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="16dp">
-
-                    <TextView
-                        android:id="@+id/tvStoreName"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:textColor="@color/colorTextPrimary"
-                        android:textSize="14sp" />
-
-                    <Button
-                        android:id="@+id/btnVisitStore"
-                        style="@style/Widget.MaterialComponents.Button"
-                        android:layout_width="wrap_content"
-                        android:layout_height="36dp"
-                        android:backgroundTint="@color/colorSecondary"
-                        android:text="Visit Store"
-                        android:textColor="@color/colorTextOnPrimary"
-                        android:textSize="12sp" />
+                        <Button
+                            android:id="@+id/btnVisitStore"
+                            style="@style/Widget.MaterialComponents.Button"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:layout_marginStart="8dp"
+                            android:backgroundTint="@color/colorSecondary"
+                            android:text="Visit Store"
+                            android:textColor="@color/colorTextOnPrimary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
